@@ -43,7 +43,7 @@ rng = np.random.default_rng(seed)
 # True: refine ranges with HDR. False: refine ranges with ADS
 hdr = False
 # maximum number of iterations
-max_iter = 12
+max_iter = 8
 # fraction of runs that must pass for calibration to be complete
 terminate = 0.90
 # fraction of a parameter set's replicates that must pass each condition for
@@ -153,7 +153,7 @@ def make_criteria(c):
             {'output': 'Aggrecan (ug)', 'day': 7, 'min': min(low_agg_d7) / c, 'max': max(low_agg_d7) * c},
             {'output': 'Aggrecan (ug)', 'day': 14, 'min': min(low_agg_d14) / c, 'max': max(low_agg_d14) * c},
             {'output': 'Aggrecan (ug)', 'day': 21, 'min': min(low_agg_d21) / c, 'max': max(low_agg_d21) * c},
-        
+
             {'output': 'Differentiation (%)', 'day': 7, 'min': 10 / tol, 'max': 10 * tol},
             {'output': 'Differentiation (%)', 'day': 14, 'min': 40 / tol, 'max': 40 * tol},
             {'output': 'Differentiation (%)', 'day': 21, 'min': 80 / tol, 'max': 80 * tol},
