@@ -135,8 +135,8 @@ def make_criteria(c):
     return {
         'high': [
             lambda out, days: ( # window around experimental cell fold change data
-                (at_day(out, days, 'Total Cells', 21) / at_day(out, days, 'Total Cells', 1) >= min(high_fold_change) / c)
-                & (at_day(out, days, 'Total Cells', 21) / at_day(out, days, 'Total Cells', 1) <= max(high_fold_change) * c)
+                (at_day(out, days, 'Total Cells', 21) / at_day(out, days, 'Total Cells', 0) >= min(high_fold_change) / c)
+                & (at_day(out, days, 'Total Cells', 21) / at_day(out, days, 'Total Cells', 0) <= max(high_fold_change) * c)
             ),
 
             # viability, days 1, 7, 14, 21
@@ -155,8 +155,8 @@ def make_criteria(c):
         ],
         'low': [
             lambda out, days: ( # window around experimental cell fold change data
-                (at_day(out, days, 'Total Cells', 21) / at_day(out, days, 'Total Cells', 1) >= min(low_fold_change) / c)
-                & (at_day(out, days, 'Total Cells', 21) / at_day(out, days, 'Total Cells', 1) <= max(low_fold_change) * c)
+                (at_day(out, days, 'Total Cells', 21) / at_day(out, days, 'Total Cells', 0) >= min(low_fold_change) / c)
+                & (at_day(out, days, 'Total Cells', 21) / at_day(out, days, 'Total Cells', 0) <= max(low_fold_change) * c)
             ),
 
             # viability, days 1, 7, 14, 21
