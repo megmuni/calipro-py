@@ -90,6 +90,7 @@ def make_criteria(c):
     if it meets every criterion of that condition; a parameter set passes if,
     for every condition, at least rep_pass_fraction of its replicates pass.
     c loosens windows built from experimental data: [min / c, max * c]
+    and viability windows [min - VIAB_TOL*c, 100]
 
     Parameters
     ----------
@@ -117,6 +118,17 @@ def make_criteria(c):
     low_agg_d14 = to_world([130.80, 97.47, 90.61, 84.87])
     low_agg_d21 = to_world([131.42, 131.09, 99.96, 100.93])
 
+    # viability: additive window below the lowest experimental sample each day,
+    # tightening with c (multiplicative windows are uninformative near 100%)
+    VIAB_MIN = {'high': {1: 95.49515764, 7: 92.568, 14: 90.85275, 21: 91.66275},
+                'low':  {1: 98.60658068, 7: 97.24960046, 14: 98.63325, 21: 98.83701365}}
+    VIAB_TOL = 9   # percentage points per unit c
+
+    def viab_criteria(cond):
+        return [{'output': 'Viability Rate(%)', 'day': d,
+                 'min': VIAB_MIN[cond][d] - VIAB_TOL * c, 'max': 100}
+                for d in (1, 7, 14, 21)]
+
     # tolerance around single reported values (1.25 = within 25%), loosened by c
     tol = 1.25 ** c
 
@@ -127,8 +139,8 @@ def make_criteria(c):
                 & (at_day(out, days, 'Total Cells', 21) / at_day(out, days, 'Total Cells', 1) <= max(high_fold_change) * c)
             ),
 
-            # threshold
-            {'output': 'Viability Rate(%)', 'day': 21, 'min': 100 - 15 * c},
+            # viability, days 1, 7, 14, 21
+            *viab_criteria('high'),
 
             # aggrecan: window around experimental samples
             {'output': 'Aggrecan (ug)', 'day': 7, 'min': min(high_agg_d7) / c, 'max': max(high_agg_d7) * c},
@@ -147,8 +159,8 @@ def make_criteria(c):
                 & (at_day(out, days, 'Total Cells', 21) / at_day(out, days, 'Total Cells', 1) <= max(low_fold_change) * c)
             ),
 
-            # threshold
-            {'output': 'Viability Rate(%)', 'day': 21, 'min': 100 - 15 * c},
+            # viability, days 1, 7, 14, 21
+            *viab_criteria('low'),
 
             {'output': 'Aggrecan (ug)', 'day': 7, 'min': min(low_agg_d7) / c, 'max': max(low_agg_d7) * c},
             {'output': 'Aggrecan (ug)', 'day': 14, 'min': min(low_agg_d14) / c, 'max': max(low_agg_d14) * c},
