@@ -80,7 +80,7 @@ def model_settings(param_file="parameters.xlsx"):
     # how the runs are executed ('slurm' job array or 'local' one after another)
     m.executor = "slurm"
     m.job_script = "calipro_array_job.sh"
-    m.array_cap = 200
+    m.array_cap = 500
 
 
     # at least 2 runs, or there is nothing to compare between pass and fail
