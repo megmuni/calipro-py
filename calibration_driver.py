@@ -43,7 +43,7 @@ rng = np.random.default_rng(seed)
 # True: refine ranges with HDR. False: refine ranges with ADS
 hdr = False
 # maximum number of iterations
-max_iter = 1
+max_iter = 8
 # fraction of runs that must pass for calibration to be complete
 terminate = 0.90
 # fraction of a parameter set's replicates that must pass each condition for
@@ -55,7 +55,7 @@ if not 0 < rep_pass_fraction <= 1:
 portion_params = 0.85
 # how much the pass window is loosened around experimental data
 # (iterations 1-2, then later iterations)
-pass_criteria_schedule = [3.0]
+pass_criteria_schedule = [3.0, 3.0, 2.0, 2.0, 1.5]
 if not pass_criteria_schedule or min(pass_criteria_schedule) <= 0:
     raise ValueError("pass_criteria_schedule must be a non-empty list of positive values")
 
