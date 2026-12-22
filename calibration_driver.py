@@ -122,10 +122,10 @@ def make_criteria(c):
     # tightening with c (multiplicative windows are uninformative near 100%)
     VIAB_MIN = {'high': {1: 95.49515764, 7: 92.568, 14: 90.85275, 21: 91.66275},
                 'low':  {1: 98.60658068, 7: 97.24960046, 14: 98.63325, 21: 98.83701365}}
-    VIAB_TOL = 9   # percentage points per unit c
+    VIAB_TOL = 5   # percentage points per unit c
 
     def viab_criteria(cond):
-        return [{'output': 'Viability Rate(%)', 'day': d,
+        return [{'output': 'Viability Cleared(%)', 'day': d,
                  'min': VIAB_MIN[cond][d] - VIAB_TOL * c, 'max': 100}
                 for d in (1, 7, 14, 21)]
 
